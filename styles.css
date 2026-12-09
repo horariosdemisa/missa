@@ -46,6 +46,24 @@ label.hoy { display: inline-flex; gap: 6px; align-items: center; margin-top: 12p
 
 .barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 12px; }
 .conteo { margin: 0; color: var(--muted); }
+.btn.btn-agregar {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  font-size: 19px; font-weight: 800; padding: 14px 28px; border-radius: 999px;
+  background: linear-gradient(180deg, #e2bd3f 0%, var(--oro) 100%); color: var(--vino-osc);
+  border: 0; box-shadow: 0 6px 18px rgba(154, 106, 0, .40), inset 0 -3px 0 rgba(0, 0, 0, .12);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn.btn-agregar:hover { background: linear-gradient(180deg, #ebc84d 0%, #d4ad30 100%); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(154, 106, 0, .5); }
+.btn.btn-agregar:active { transform: scale(.98); }
+.btn-agregar .mas {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--vino); color: #fff; font-size: 24px; line-height: 1; font-weight: 800;
+}
+@media (max-width: 600px) {
+  .barra { flex-direction: column-reverse; align-items: stretch; }
+  .btn.btn-agregar { width: 100%; font-size: 21px; padding: 18px 20px; }
+  .conteo { text-align: center; }
+}
 .aviso { background: var(--pend-bg); color: var(--texto); border: 1px solid var(--borde); padding: 10px 14px; border-radius: 10px; margin-top: 16px; font-size: 14px; }
 
 .lista { display: grid; gap: 14px; }
