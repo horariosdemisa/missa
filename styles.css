@@ -38,7 +38,7 @@ body {
 .sub { margin: 0 auto 18px; max-width: 520px; opacity: .92; }
 .buscador { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .buscador input, .buscador select {
-  font: inherit; padding: 12px 14px; border-radius: 999px; border: 0; min-width: 0;
+  font: inherit; padding: 12px 14px; border-radius: 10px; border: 0; min-width: 0;
 }
 .buscador input { flex: 1 1 260px; max-width: 460px; }
 .buscador select { flex: 1 1 150px; max-width: 230px; padding-left: 12px; padding-right: 8px; }
@@ -170,7 +170,7 @@ legend { font-weight: 600; font-size: 14px; padding: 0 4px; }
 .card .lugar button.mapa { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 .card .lugar a.mapa, .card .lugar button.mapa { color: var(--vino); font-weight: 600; text-decoration: none; }
 @media (prefers-color-scheme: dark) { .card .lugar a.mapa, .card .lugar button.mapa { color: var(--oro); } }
-.btn-cerca { margin-top: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+.btn-cerca { margin-top: 12px; padding: 6px 14px; border-radius: 10px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
 .btn-cerca.activo { background: #fff; color: var(--vino); border-color: #fff; font-weight: 600; }
 .btn-cerca:disabled { opacity: .7; }
 label.check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }

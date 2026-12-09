@@ -1,6 +1,6 @@
 // Permite instalar la página como app y abrirla aunque falle el internet.
 // Siempre intenta traer lo más nuevo; si no hay conexión, usa la última copia.
-const CACHE = "missa-v3";
+const CACHE = "missa-v4";
 const BASE = ["./", "index.html", "styles.css", "app.js", "config.js", "mexico.js", "estados-unidos.js", "filtro.js", "manifest.webmanifest", "iconos/icono-192.png"];
 
 self.addEventListener("install", e => {
