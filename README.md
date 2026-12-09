@@ -28,3 +28,8 @@ tanto en la página (`filtro.js`) como en la base de datos (`_texto_limpio`).
 
 - Cada iglesia tiene horarios de **misa** y de **confesiones** (con hora de término opcional). Ambos forman parte del mismo horario y se validan igual: 5 confirmaciones.
 - La **foto de la iglesia** solo la sube la administración desde `admin.html` (se reduce en el navegador antes de guardarse), para evitar imágenes inapropiadas. Esquema en `supabase/004_confesiones_fotos.sql`.
+
+## México y Estados Unidos
+
+- Las iglesias pueden ser de **México** o de **Estados Unidos**. Los estados y ciudades sugeridas están en `mexico.js` y `estados-unidos.js`.
+- El país se deduce del estado (los nombres no se repiten entre países). En la base de datos, `supabase/009_estados_unidos.sql` llena la columna `pais` automáticamente.

@@ -41,7 +41,7 @@ body {
   font: inherit; padding: 12px 14px; border-radius: 999px; border: 0; min-width: 0;
 }
 .buscador input { flex: 1 1 260px; max-width: 460px; }
-.buscador select { flex: 0 1 200px; }
+.buscador select { flex: 1 1 150px; max-width: 230px; padding-left: 12px; padding-right: 8px; }
 label.hoy { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; font-size: 15px; cursor: pointer; }
 
 .barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 12px; }
