@@ -194,3 +194,17 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .tel-pend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 10px; font-size: 15px; }
 .tel-pend a.mapa { color: var(--vino); font-weight: 600; text-decoration: none; }
 @media (prefers-color-scheme: dark) { .tel-pend a.mapa { color: var(--oro); } }
+
+/* Encabezado limpio: buscador + Cerca de mí + Filtros (lo demás se despliega) */
+.acciones-hero { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.acciones-hero .btn-cerca { font-size: 16px; padding: 9px 16px; }
+#btnFiltros[aria-expanded="true"] { background: rgba(255, 255, 255, .15); }
+.n-filtros { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 8px; padding: 0 6px; border-radius: 11px; background: var(--oro); color: var(--vino-osc); font-size: 13px; font-weight: 800; }
+.panel-filtros { margin: 14px auto 0; max-width: 720px; padding: 14px; border-radius: 12px; background: rgba(0, 0, 0, .18); }
+.panel-filtros .filtros-extra { justify-content: center; }
+.compartir { margin: 28px 0 0; padding: 18px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); text-align: center; }
+.compartir h2 { margin: 0 0 4px; font-size: 18px; }
+.compartir .botones { justify-content: center; }
+.n-filtros[hidden] { display: none; }
+.acciones-hero { margin-top: 14px; }
+.acciones-hero .btn-cerca { margin-top: 0; }
