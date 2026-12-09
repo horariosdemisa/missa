@@ -16,7 +16,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Misa">
   <meta property="og:image" content="https://horariosdemisa.github.io/missa/iconos/icono-512.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"Horarios de Misa","inLanguage":"es","description":"Horarios de misa validados por la comunidad."}
   </script>
@@ -48,7 +48,7 @@
     <div id="aviso" class="aviso" hidden></div>
     <div class="barra">
       <p id="conteo" class="conteo"></p>
-      <button class="btn sec" id="btnAgregar">+ Agregar iglesia</button>
+      <button class="btn btn-agregar" id="btnAgregar"><span class="mas" aria-hidden="true">+</span> Agregar iglesia</button>
     </div>
     <section id="lista" class="lista" aria-live="polite"></section>
 
@@ -178,11 +178,11 @@
 
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="config.js"></script>
-  <script src="mexico.js"></script>
-  <script src="estados-unidos.js"></script>
-  <script src="filtro.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="mexico.js?v=3"></script>
+  <script src="estados-unidos.js?v=3"></script>
+  <script src="filtro.js?v=3"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
