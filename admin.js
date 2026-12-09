@@ -7,7 +7,8 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, { auth: { persistSession: false } });
   const ok = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
-  const ESTADOS = Object.keys(window.MEXICO || {});
+  const estadosDe = p => Object.keys(window.PAISES[p]?.estados || {});
+  const opcEstados = (p, est) => `<option value="">Elige…</option>` + estadosDe(p).map(e => `<option ${e === est ? "selected" : ""}>${esc(e)}</option>`).join("");
 
   let CLAVE = "";
   try { CLAVE = sessionStorage.getItem("missa_admin") || ""; } catch {}
@@ -45,10 +46,11 @@
   }
 
   function formIglesia(ig) {
-    const est = ig?.estado || "";
+    const est = ig?.estado || "", pais = ig ? window.paisDe(ig) : "México";
     return `<div class="grid2">
       <label>Nombre<input name="nombre" value="${esc(ig?.nombre)}" required></label>
-      <label>Estado<select name="estado" required><option value="">Elige…</option>${ESTADOS.map(e => `<option ${e === est ? "selected" : ""}>${esc(e)}</option>`).join("")}</select></label>
+      <label>País<select name="pais">${Object.keys(window.PAISES).map(p => `<option ${p === pais ? "selected" : ""}>${esc(p)}</option>`).join("")}</select></label>
+      <label>Estado<select name="estado" required>${opcEstados(pais, est)}</select></label>
       <label>Ciudad<input name="ciudad" value="${esc(ig?.ciudad)}" required></label>
       <label>Dirección<input name="direccion" value="${esc(ig?.direccion)}"></label>
     </div>
@@ -83,7 +85,7 @@
       </div>`).join("");
     return `<article class="admin-card" data-iglesia="${ig.id}">
       <h3>${esc(ig.nombre)}${ig.oculta ? ' <span class="sello pend">Oculta al público</span>' : ""}</h3>
-      <p class="meta">${esc(ig.ciudad)}, ${esc(ig.estado || "sin estado")} · ${props.length} horario(s)${tieneUbic(ig) ? " · 📍 con ubicación" : " · sin ubicación"} · ${ig.telefono ? `📞 ${esc(ig.telefono)}` : "sin teléfono"}</p>
+      <p class="meta">${esc(ig.ciudad)}, ${esc(ig.estado || "sin estado")}${window.paisDe(ig) !== "México" ? `, ${esc(window.paisDe(ig))}` : ""} · ${props.length} horario(s)${tieneUbic(ig) ? " · 📍 con ubicación" : " · sin ubicación"} · ${ig.telefono ? `📞 ${esc(ig.telefono)}` : "sin teléfono"}</p>
       ${abiertaAqui ? `<form data-form="${ig.id}">${formIglesia(ig)}
           <div class="botones"><button class="btn" type="submit">Guardar datos</button>
           <button type="button" class="btn sec ${ig.oculta ? "" : "peligro"}" data-ocultar-iglesia="${ig.id}" data-valor="${!ig.oculta}">${ig.oculta ? "Volver a mostrar iglesia" : "Ocultar iglesia"}</button></div>
@@ -98,7 +100,7 @@
 
   function render() {
     const q = $("#q").value.trim().toLowerCase();
-    const lista = IGLESIAS.filter(ig => !q || `${ig.nombre} ${ig.ciudad} ${ig.estado}`.toLowerCase().includes(q));
+    const lista = IGLESIAS.filter(ig => !q || `${ig.nombre} ${ig.ciudad} ${ig.estado} ${window.paisDe(ig)}`.toLowerCase().includes(q));
     let html = "";
     if (abierta === "nueva") {
       html += `<article class="admin-card"><h3>Nueva iglesia</h3><form data-form="nueva">${formIglesia(null)}${editorHorario(null)}
@@ -159,8 +161,9 @@
       [ig.nombre, ig.direccion, ig.ciudad, ig.estado].filter(Boolean).join(", "),
       [ig.direccion, ig.ciudad, ig.estado].filter(Boolean).join(", "),
     ].filter((q, i, a) => q && a.indexOf(q) === i);
+    const codigo = ig.estado === "Puerto Rico" ? "pr" : (window.PAISES[window.paisDe(ig)]?.codigo || "mx");
     for (const q of consultas) {
-      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=mx&accept-language=es&q=${encodeURIComponent(q)}`);
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=${codigo}&accept-language=es&q=${encodeURIComponent(q)}`);
       if (!r.ok) throw new Error("El buscador de mapas no respondió. Intenta más tarde.");
       const d = await r.json();
       if (d[0]) return { lat: +d[0].lat, lng: +d[0].lon };
@@ -288,6 +291,12 @@
       cont.innerHTML = ""; [...p.items].sort((a, c) => a.dia - c.dia || a.hora.localeCompare(c.hora)).forEach(i => cont.appendChild(fila(i)));
       card.querySelector("details").open = true; card.querySelector("details").scrollIntoView({ behavior: "smooth" });
     }
+  });
+
+  // Al cambiar de país, mostrar los estados de ese país
+  document.addEventListener("change", e => {
+    if (e.target.name !== "pais" || !e.target.form) return;
+    e.target.form.elements.estado.innerHTML = opcEstados(e.target.value, "");
   });
 
   document.addEventListener("change", async e => {

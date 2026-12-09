@@ -223,7 +223,7 @@
   const textoKm = d => d < 1 ? `a ${Math.max(50, Math.round(d * 20) * 50)} m` : `a ${d < 10 ? d.toFixed(1) : Math.round(d)} km`;
   function urlMapa(ig) {
     const destino = tieneUbic(ig) ? `${ig.lat},${ig.lng}`
-      : [ig.nombre, ig.direccion, ig.ciudad, ig.estado, "México"].filter(Boolean).join(", ");
+      : [ig.nombre, ig.direccion, ig.ciudad, ig.estado, window.paisDe(ig)].filter(Boolean).join(", ");
     return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}`;
   }
 
@@ -366,14 +366,16 @@
 
   function render() {
     const q = sinAcentos($("#q").value.trim());
+    const pais = $("#pais").value;
     const estado = $("#estado").value;
     const ciudad = $("#ciudad").value;
     const soloHoy = $("#soloHoy").checked;
     const hoy = new Date().getDay();
     let lista = IGLESIAS.filter(ig =>
+      (!pais || window.paisDe(ig) === pais) &&
       (!estado || ig.estado === estado) &&
       (!ciudad || ig.ciudad === ciudad) &&
-      (!q || sinAcentos(`${ig.nombre} ${ig.ciudad} ${ig.estado} ${ig.direccion}`).includes(q)));
+      (!q || sinAcentos(`${ig.nombre} ${ig.ciudad} ${ig.estado} ${ig.direccion} ${window.paisDe(ig)}`).includes(q)));
     if (soloHoy) lista = lista.filter(ig => (ig.vigente || ig.pendiente)?.items.some(i => +i.dia === hoy));
     if ($("#soloConf").checked) lista = lista.filter(ig => (ig.vigente || ig.pendiente)?.items.some(esConf));
     // Validadas primero, luego por nombre
@@ -411,24 +413,35 @@
     for (const img of document.querySelectorAll("img[data-foto]")) obs ? obs.observe(img) : verFoto(img);
   }
 
-  const ESTADOS = Object.keys(window.MEXICO || {});
+  const PAISES = Object.keys(window.PAISES);
+  const estadosDe = p => Object.keys(window.PAISES[p]?.estados || {});
   const opciones = (lista, actual) => lista.map(c => `<option ${c === actual ? "selected" : ""}>${esc(c)}</option>`).join("");
   const ordenar = arr => [...new Set(arr)].filter(Boolean).sort((a, b) => a.localeCompare(b, "es"));
 
   // Filtros: estados y ciudades donde ya hay iglesias registradas
   function llenarFiltros() {
-    const selE = $("#estado"), selC = $("#ciudad");
-    const conIglesias = ordenar(IGLESIAS.map(i => i.estado));
-    selE.innerHTML = `<option value="">Todo México</option>` + opciones(conIglesias, selE.value);
-    const ciudades = ordenar(IGLESIAS.filter(i => !selE.value || i.estado === selE.value).map(i => i.ciudad));
+    const selP = $("#pais"), selE = $("#estado"), selC = $("#ciudad");
+    const paises = [...new Set([...PAISES, ...IGLESIAS.map(window.paisDe)])];
+    selP.innerHTML = `<option value="">Todos los países</option>` + opciones(paises, selP.value);
+    const delPais = IGLESIAS.filter(i => !selP.value || window.paisDe(i) === selP.value);
+    const conIglesias = ordenar(delPais.map(i => i.estado));
+    if (!conIglesias.includes(selE.value)) selE.value = "";
+    selE.innerHTML = `<option value="">${selP.value ? `Todo ${esc(selP.value)}` : "Todos los estados"}</option>` + opciones(conIglesias, selE.value);
+    const ciudades = ordenar(delPais.filter(i => !selE.value || i.estado === selE.value).map(i => i.ciudad));
     if (!ciudades.includes(selC.value)) selC.value = "";
     selC.innerHTML = `<option value="">Todas las ciudades</option>` + opciones(ciudades, selC.value);
+  }
+
+  // Formulario: estados del país elegido
+  function llenarEstadosForm(actual) {
+    form.elements.estado.innerHTML = `<option value="">Elige el estado…</option>` + opciones(estadosDe(form.elements.pais.value), actual);
+    sugerirCiudades();
   }
 
   // Formulario: ciudades sugeridas según el estado elegido
   function sugerirCiudades() {
     const est = form.elements.estado.value;
-    const lista = ordenar([...(window.MEXICO?.[est] || []), ...IGLESIAS.filter(i => i.estado === est).map(i => i.ciudad)]);
+    const lista = ordenar([...(window.PAISES[form.elements.pais.value]?.estados[est] || []), ...IGLESIAS.filter(i => i.estado === est).map(i => i.ciudad)]);
     $("#ciudadesList").innerHTML = lista.map(c => `<option value="${esc(c)}">`).join("");
   }
 
@@ -499,8 +512,8 @@
     modo = m;
     form.reset(); $("#filas").innerHTML = ""; $("#filasConf").innerHTML = ""; $("#filasServ").innerHTML = ""; $("#formError").hidden = true;
     const nueva = m.tipo === "nueva";
-    form.elements.estado.innerHTML = `<option value="">Elige el estado…</option>` + opciones(ESTADOS, $("#estado").value);
-    sugerirCiudades();
+    form.elements.pais.value = $("#pais").value || "México";
+    llenarEstadosForm($("#estado").value);
     $("#formTitulo").textContent = nueva ? "Agregar iglesia" : "Actualizar horarios";
     $("#formIglesia").textContent = nueva ? "Escribe los datos, el horario de misa y, si lo sabes, el de confesiones." : `${m.iglesia.nombre} · ${m.iglesia.ciudad}. Corrige el horario o el teléfono y envíalo; quedará pendiente hasta que ${REQ} personas lo confirmen.`;
     $("#camposIglesia").hidden = !nueva;
@@ -665,8 +678,10 @@
 
   let tq;
   $("#q").addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(render, 120); });
+  $("#pais").addEventListener("change", () => { $("#estado").value = ""; llenarFiltros(); render(); });
   $("#estado").addEventListener("change", () => { llenarFiltros(); render(); });
   $("#ciudad").addEventListener("change", render);
+  form.elements.pais.addEventListener("change", () => llenarEstadosForm(""));
   form.elements.estado.addEventListener("change", sugerirCiudades);
   $("#soloHoy").addEventListener("change", render);
   $("#soloConf").addEventListener("change", render);
@@ -686,7 +701,7 @@
     try {
       POS = await miUbicacion();
       // quitar filtros de lugar para ver todas las cercanas
-      $("#estado").value = ""; $("#estado").dispatchEvent(new Event("change"));
+      $("#pais").value = ""; $("#estado").value = ""; $("#estado").dispatchEvent(new Event("change"));
       $("#q").value = "";
       b.classList.add("activo"); b.textContent = "📍 Cerca de mí ✕";
       render();
@@ -714,7 +729,7 @@
     else if (esIos) $("#dlgIos").showModal();
   });
   $("#btnWaPagina").addEventListener("click", () => {
-    const t = `⛪ Horarios de misa y confesiones en México, confirmados por la comunidad. Gratis para todos:\n${URL_SITIO}`;
+    const t = `⛪ Horarios de misa y confesiones en México y Estados Unidos, confirmados por la comunidad. Gratis para todos:\n${URL_SITIO}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(t)}`, "_blank", "noopener");
   });
 

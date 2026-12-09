@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Horarios de Misa en México · Encuentra misa cerca de ti</title>
-  <meta name="description" content="Horarios de misa actualizados y validados por la comunidad. Busca tu parroquia, ciudad o estado en México, confirma los horarios y ayuda a mantenerlos al día. Gratis para todos.">
+  <title>Horarios de Misa en México y Estados Unidos · Encuentra misa cerca de ti</title>
+  <meta name="description" content="Horarios de misa actualizados y validados por la comunidad. Busca tu parroquia, ciudad o estado en México o Estados Unidos, confirma los horarios y ayuda a mantenerlos al día. Gratis para todos.">
   <meta name="keywords" content="horarios de misa, misa hoy, parroquias, iglesia católica, confesiones, adoración, horario de misa cerca de mí">
   <meta property="og:title" content="Horarios de Misa">
   <meta property="og:description" content="Horarios de misa validados por la comunidad. Gratis para todos.">
@@ -30,7 +30,8 @@
       <div class="buscador">
         <label class="sr" for="q">Buscar parroquia o ciudad</label>
         <input id="q" type="search" placeholder="Buscar parroquia, colonia o ciudad…" autocomplete="off">
-        <select id="estado" aria-label="Filtrar por estado"><option value="">Todo México</option></select>
+        <select id="pais" aria-label="Filtrar por país"><option value="">Todos los países</option></select>
+        <select id="estado" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
         <select id="ciudad" aria-label="Filtrar por ciudad"><option value="">Todas las ciudades</option></select>
       </div>
       <div class="filtros-extra">
@@ -73,6 +74,7 @@
       <p id="formIglesia" class="muted"></p>
       <div id="camposIglesia">
         <label>Nombre de la iglesia o parroquia<input name="nombre" maxlength="120" placeholder="Parroquia San José"></label>
+        <label>País<select name="pais"><option>México</option><option>Estados Unidos</option></select></label>
         <label>Estado<select name="estado"><option value="">Elige el estado…</option></select></label>
         <label>Ciudad o municipio<input name="ciudad" maxlength="80" placeholder="Escribe o elige de la lista" list="ciudadesList" autocomplete="off"></label>
         <datalist id="ciudadesList"></datalist>
@@ -178,6 +180,7 @@
 
   <script src="config.js"></script>
   <script src="mexico.js"></script>
+  <script src="estados-unidos.js"></script>
   <script src="filtro.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="app.js"></script>
