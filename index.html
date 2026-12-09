@@ -16,7 +16,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Misa">
   <meta property="og:image" content="https://horariosdemisa.github.io/missa/iconos/icono-512.png">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"Horarios de Misa","inLanguage":"es","description":"Horarios de misa validados por la comunidad."}
   </script>
@@ -30,16 +30,21 @@
       <div class="buscador">
         <label class="sr" for="q">Buscar parroquia o ciudad</label>
         <input id="q" type="search" placeholder="Buscar parroquia, colonia o ciudad…" autocomplete="off">
-        <select id="pais" aria-label="Filtrar por país"><option value="">Todos los países</option></select>
-        <select id="estado" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
-        <select id="ciudad" aria-label="Filtrar por ciudad"><option value="">Todas las ciudades</option></select>
       </div>
-      <div class="filtros-extra">
-        <label class="hoy"><input type="checkbox" id="soloHoy"> Solo horarios de hoy</label>
-        <label class="hoy"><input type="checkbox" id="soloConf"> Con confesiones</label>
+      <div class="acciones-hero">
         <button type="button" class="btn-cerca" id="btnCerca">📍 Cerca de mí</button>
-        <button type="button" class="btn-cerca" id="btnInstalar" hidden>📲 Instalar en mi celular</button>
-        <button type="button" class="btn-cerca wa" id="btnWaPagina">💬 Compartir por WhatsApp</button>
+        <button type="button" class="btn-cerca" id="btnFiltros" aria-expanded="false" aria-controls="panelFiltros">☰ Filtros<span id="nFiltros" class="n-filtros" hidden></span></button>
+      </div>
+      <div id="panelFiltros" class="panel-filtros" hidden>
+        <div class="buscador">
+          <select id="pais" aria-label="Filtrar por país"><option value="">Todos los países</option></select>
+          <select id="estado" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
+          <select id="ciudad" aria-label="Filtrar por ciudad"><option value="">Todas las ciudades</option></select>
+        </div>
+        <div class="filtros-extra">
+          <label class="hoy"><input type="checkbox" id="soloHoy"> Solo horarios de hoy</label>
+          <label class="hoy"><input type="checkbox" id="soloConf"> Con confesiones</label>
+        </div>
       </div>
     </div>
   </header>
@@ -51,6 +56,14 @@
       <button class="btn btn-agregar" id="btnAgregar"><span class="mas" aria-hidden="true">+</span> Agregar iglesia</button>
     </div>
     <section id="lista" class="lista" aria-live="polite"></section>
+
+    <section class="compartir">
+      <h2>Lleva los horarios contigo</h2>
+      <div class="botones">
+        <button type="button" class="btn sec" id="btnInstalar" hidden>📲 Instalar en mi celular</button>
+        <button type="button" class="btn sec wa" id="btnWaPagina">💬 Compartir por WhatsApp</button>
+      </div>
+    </section>
 
     <section class="como">
       <h2>¿Cómo funciona?</h2>
@@ -178,11 +191,11 @@
 
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="config.js?v=3"></script>
-  <script src="mexico.js?v=3"></script>
-  <script src="estados-unidos.js?v=3"></script>
-  <script src="filtro.js?v=3"></script>
+  <script src="config.js?v=5"></script>
+  <script src="mexico.js?v=5"></script>
+  <script src="estados-unidos.js?v=5"></script>
+  <script src="filtro.js?v=5"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

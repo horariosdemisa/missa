@@ -683,6 +683,16 @@
   $("#ciudad").addEventListener("change", render);
   form.elements.pais.addEventListener("change", () => llenarEstadosForm(""));
   form.elements.estado.addEventListener("change", sugerirCiudades);
+  // Botón Filtros: abre/cierra el panel y muestra cuántos filtros están activos
+  const contarFiltros = () => {
+    const n = ["#pais", "#estado", "#ciudad"].filter(s => $(s).value).length + ["#soloHoy", "#soloConf"].filter(s => $(s).checked).length;
+    $("#nFiltros").textContent = n; $("#nFiltros").hidden = !n;
+  };
+  $("#btnFiltros").addEventListener("click", () => {
+    const abierto = $("#panelFiltros").hidden;
+    $("#panelFiltros").hidden = !abierto; $("#btnFiltros").setAttribute("aria-expanded", abierto);
+  });
+  ["#pais", "#estado", "#ciudad", "#soloHoy", "#soloConf"].forEach(s => $(s).addEventListener("change", contarFiltros));
   $("#soloHoy").addEventListener("change", render);
   $("#soloConf").addEventListener("change", render);
 
